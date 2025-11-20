@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SaferU — Live Safety Map + Chatbot</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <!-- Leaflet Routing Machine CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css"
+  />
+
+  <!-- Your styles (separate file) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top navigation -->
+  <header class="topbar">
+    <div class="brand">SaferU</div>
+    <nav class="top-actions">
+      <button class="btn" id="recenterBtn">Recenter</button>
+      <button class="btn danger" id="sosTopBtn">SOS</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- left control column -->
+    <aside class="controls">
+      <section class="card">
+        <h3>Map Controls</h3>
+        <button class="btn" id="locBtn">Use my location</button>
+        <button class="btn" id="toggleHeatBtn">Toggle Danger Heatmap</button>
+        <button class="btn" id="reportBtn">Report Unsafe Here</button>
+        <button class="btn" id="findNearestBtn">Route to Nearest Safe Zone</button>
+        <div class="small muted" id="status">Status: ready</div>
+      </section>
+
+      <section class="card">
+        <h3>Legend</h3>
+        <div class="legend-row"><span class="dot user"></span> You</div>
+        <div class="legend-row"><span class="dot unsafe"></span> Unsafe zone (heat)</div>
+        <div class="legend-row"><span class="dot safe"></span> Safe zone (police / hospital)</div>
+      </section>
+
+      <section class="card">
+        <h3>Quick Contacts</h3>
+        <p class="muted">Add trusted contacts in the app backend. For demo use local numbers.</p>
+      </section>
+    </aside>
+
+    <!-- map area -->
+    <section class="map-area">
+      <div id="liveMap"></div>
+
+      <!-- small floating controls on map -->
+      <div id="mapControls" class="map-controls">
+        <button class="map-btn" id="centerMapBtn" title="Center on me">Center</button>
+        <button class="map-btn" id="heatLegendToggle" title="Heatmap legend">Heat</button>
+      </div>
+    </section>
+
+    <!-- right column: chatbot -->
+    <aside class="chat-column">
+      <div class="chat-card">
+        <h3>SafeBot</h3>
+        <div id="chatWindow" class="chat-window">
+          <div class="chat-system">SafeBot ready — try: "Help me" or "Nearest police".</div>
+        </div>
+
+        <div class="chat-input-row">
+          <input id="chatInput" placeholder="Type your message..." />
+          <button id="chatSend" class="btn">Send</button>
+        </div>
+      </div>
+
+      <div class="card small muted" style="margin-top:12px">
+        <strong>Demo notes:</strong> This page expects script.js to provide handlers for:
+        <ul>
+          <li>map initialization & live tracking</li>
+          <li>heatmap data and toggle</li>
+          <li>routing to nearest safe zone (uses Overpass to fetch safe zones)</li>
+          <li>SOS POST to <code>/api/sos</code> and chatbot POST to <code>/api/chat</code></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Leaflet Heat (heatmap) -->
+  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+  <!-- Leaflet Routing Machine (for route to safe zone) -->
+  <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+
+  <!-- Your main JavaScript (separate file) -->
+  <script src="script.js"></script>
+</body>
+</html>
